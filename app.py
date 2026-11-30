@@ -427,7 +427,32 @@ def build_skills_bar(df: pd.DataFrame) -> go.Figure:
     return _style_chart(fig, title)
 
 
-app = Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
+# Open Graph / Twitter tags for link previews. Crawlers need absolute URLs;
+# the image is served by Dash from assets/og-image.png (1200x630).
+SITE_URL = "https://jobs.brucea-lee.com/"
+SITE_TITLE = "Job Listings Tracker"
+SITE_DESCRIPTION = "Recent job listings, sourced directly through API."
+OG_IMAGE_URL = SITE_URL + "assets/og-image.png"
+
+app = Dash(
+    __name__,
+    external_stylesheets=[dbc.themes.BOOTSTRAP],
+    meta_tags=[
+        {"name": "description", "content": SITE_DESCRIPTION},
+        {"property": "og:type", "content": "website"},
+        {"property": "og:url", "content": SITE_URL},
+        {"property": "og:title", "content": SITE_TITLE},
+        {"property": "og:description", "content": SITE_DESCRIPTION},
+        {"property": "og:image", "content": OG_IMAGE_URL},
+        {"property": "og:image:width", "content": "1200"},
+        {"property": "og:image:height", "content": "630"},
+        {"property": "og:image:alt", "content": SITE_TITLE},
+        {"name": "twitter:card", "content": "summary_large_image"},
+        {"name": "twitter:title", "content": SITE_TITLE},
+        {"name": "twitter:description", "content": SITE_DESCRIPTION},
+        {"name": "twitter:image", "content": OG_IMAGE_URL},
+    ],
+)
 app.title = "Job Tracker"
 server = app.server
 
